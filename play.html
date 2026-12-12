@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nazan Kor ile Açık Dosya — Davet &amp; Meydan Okuma</title>
+  <meta name="description" content="Nazan Kor ile Açık Dosya'da arkadaşın seni ortak soruşturmaya veya süre düellosuna davet etti!" />
+  <meta property="og:title" content="Nazan Kor ile Açık Dosya — Meydan Okuma!" />
+  <meta property="og:description" content="Katili kim daha hızlı yakalayacak? Bağlantıya dokun ve aynı dosyayı hemen aç!" />
+  <meta name="theme-color" content="#1C1629" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(ellipse 95% 55% at 50% 0%, rgba(114,152,174,0.34), transparent 70%),
+                  linear-gradient(180deg, #354C5C 0%, #23333F 100%);
+      color: #1B1826;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #FCF7EB;
+      border: 2.5px solid #1B1826;
+      border-radius: 22px;
+      box-shadow: 4px 6px 0 #1B1826;
+      padding: 22px 18px 20px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1C1629;
+      color: #FFE082;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D93F32;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #1B1826;
+    }
+    .sub {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #4E495E;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .details {
+      margin: 14px 0;
+      background: #FFFDF7;
+      border: 2px solid #1B1826;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .d-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4E495E;
+    }
+    .d-row b { color: #1B1826; font-weight: 900; }
+    .code-box {
+      margin-top: 4px;
+      background: #FFF2C2;
+      border: 1.8px dashed #1B1826;
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .code-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #1B1826;
+    }
+    .copy-btn {
+      background: #1C1629;
+      color: #FFE082;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid #1B1826;
+      border-bottom-width: 5px;
+      font-size: 15.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn.gold {
+      background: linear-gradient(180deg, #FFE082 0%, #F4C44E 100%);
+      color: #1B1826;
+    }
+    .btn.red {
+      background: linear-gradient(180deg, #E85245 0%, #D93F32 100%);
+      color: #FFFDF7;
+    }
+    .stores {
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1.5px dashed rgba(27,24,38,0.18);
+    }
+    .stores-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: #6C667D;
+      margin-bottom: 8px;
+    }
+    .store-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: #1C1629;
+      color: #FFFDF7;
+      border: 2px solid #1B1826;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .store-btn.primary-store {
+      background: #267B4C;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: #6C667D;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="pill"><span class="dot"></span><span id="modePill">CANLI YAYIN · DAVET</span></div>
+    <h1 id="headline">Nazan Kor ile Açık Dosya</h1>
+    <p class="sub" id="subtitle">Arkadaşın seni aynı suç mahallinde yarışmaya davet etti!</p>
+
+    <div class="details" id="detailsBox" style="display:none">
+      <div class="d-row" id="rowMode" style="display:none"><span>Mod</span><b id="valMode"></b></div>
+      <div class="d-row" id="rowCase" style="display:none"><span>Dosya</span><b id="valCase"></b></div>
+      <div class="d-row" id="rowTarget" style="display:none"><span>Hedef Süre</span><b id="valTarget"></b></div>
+      <div class="d-row" id="rowRole" style="display:none"><span>Senin Rolün</span><b id="valRole"></b></div>
+      <div class="code-box">
+        <span class="code-val" id="codeVal">—</span>
+        <button class="copy-btn" id="btnCopy" type="button">Kopyala</button>
+      </div>
+    </div>
+
+    <a class="btn red" id="btnOpenApp" href="#">Oyunda Hemen Aç</a>
+
+    <div class="stores">
+      <div class="stores-lbl">Uygulama yüklü değil mi? Ücretsiz indir:</div>
+      <div class="store-row">
+        <a class="store-btn" id="btnIos" href="https://apps.apple.com/app/id6812062803">App Store (iPhone)</a>
+        <a class="store-btn" id="btnAndroid" href="https://play.google.com/store/apps/details?id=com.nazankor.acikdosya">Google Play</a>
+      </div>
+    </div>
+
+    <p class="hint">Uygulamayı yeni yüklediysen yukarıdaki kodu kopyalayıp <b>Birlikte Oyna</b> ekranına yapıştırabilirsin.</p>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = (params.get('c') || '').trim().toUpperCase();
+      var title = (params.get('t') || '').trim();
+      var targetTime = (params.get('s') || '').trim();
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+
+      var iosUrl = 'https://apps.apple.com/app/id6812062803';
+      var androidUrl = 'https://play.google.com/store/apps/details?id=com.nazankor.acikdosya';
+
+      if (isIOS) document.getElementById('btnIos').classList.add('primary-store');
+      if (isAndroid) document.getElementById('btnAndroid').classList.add('primary-store');
+
+      var isCoop = code.indexOf('ORTAK-') === 0;
+      var isDuel = code.indexOf('DUEL-') === 0;
+
+      if (code) {
+        document.getElementById('detailsBox').style.display = 'flex';
+        document.getElementById('codeVal').textContent = code;
+        document.getElementById('rowMode').style.display = 'flex';
+        if (isCoop) {
+          var role = code.slice(-2) === '-B' ? 'Dedektif B' : code.slice(-2) === '-A' ? 'Dedektif A' : 'Dedektif B';
+          document.getElementById('modePill').textContent = '2 TELEFON · ORTAK SORUŞTURMA';
+          document.getElementById('headline').textContent = 'Ortak Dosya Daveti!';
+          document.getElementById('subtitle').textContent = 'İfadelerin yarısı sende, yarısı arkadaşında. Konuşarak katili birlikte yakalayın!';
+          document.getElementById('valMode').textContent = 'Ortak Soruşturma (2P)';
+          document.getElementById('rowRole').style.display = 'flex';
+          document.getElementById('valRole').textContent = role + ' (Otomatik)';
+        } else if (isDuel) {
+          document.getElementById('modePill').textContent = 'SÜRE DÜELLOSU · MEYDAN OKUMA';
+          document.getElementById('headline').textContent = 'Süre Düellosu Daveti!';
+          document.getElementById('subtitle').textContent = 'Arkadaşın bu dosyayı çözdü — bakalım aynı vakada daha hızlı olabilecek misin?';
+          document.getElementById('valMode').textContent = 'Süre Düellosu';
+        } else {
+          document.getElementById('valMode').textContent = 'Özel Davet';
+        }
+        if (title) {
+          document.getElementById('rowCase').style.display = 'flex';
+          document.getElementById('valCase').textContent = title;
+        }
+        if (targetTime) {
+          document.getElementById('rowTarget').style.display = 'flex';
+          document.getElementById('valTarget').textContent = targetTime;
+        }
+      }
+
+      var deepLink = code
+        ? 'acikdosya://challenge?c=' + encodeURIComponent(code)
+        : 'acikdosya://challenge';
+
+      var openBtn = document.getElementById('btnOpenApp');
+      openBtn.href = deepLink;
+
+      document.getElementById('btnCopy').addEventListener('click', function () {
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code);
+        }
+        var btn = document.getElementById('btnCopy');
+        btn.textContent = 'Kopyalandı ✓';
+        setTimeout(function () { btn.textContent = 'Kopyala'; }, 1800);
+      });
+
+      // Auto-attempt deep link on mobile if a challenge code is present; fallback cleanly to store buttons if not installed
+      if (code && (isIOS || isAndroid)) {
+        setTimeout(function () {
+          window.location.href = deepLink;
+        }, 250);
+      }
+    })();
+  </script>
+</body>
+</html>
